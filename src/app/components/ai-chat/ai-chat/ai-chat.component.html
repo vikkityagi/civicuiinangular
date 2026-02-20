@@ -1,0 +1,41 @@
+<div class="chat-container">
+
+  <h2>🤖 Civic Support AI</h2>
+
+  <div *ngIf="greetingPhase !== 'greeted'" class="greeting-banner">
+    <div class="greeting-icon">👋</div>
+    <div class="greeting-text">
+      <div class="greeting-title">Welcome to Civic Support AI</div>
+      <div class="greeting-subtitle">
+        What is your name? (Aapka naam kya hai?)<br />
+        Type your name below and press Enter.
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-box">
+
+    <div *ngFor="let msg of messages"
+         [class.user-msg]="msg.from === 'user'"
+         [class.ai-msg]="msg.from === 'ai'">
+
+      {{ msg.text }}
+
+    </div>
+
+  </div>
+
+  <div class="input-box">
+    <input
+      type="text"
+      [(ngModel)]="userText"
+      [placeholder]="greetingPhase !== 'greeted' ? 'Yahaan apna naam likhiye...' : 'Apna message likho...'"
+      (keyup.enter)="send()"
+    />
+
+    <button (click)="send()">
+      {{ greetingPhase !== 'greeted' ? 'Save Name' : 'Send' }}
+    </button>
+  </div>
+
+</div>
